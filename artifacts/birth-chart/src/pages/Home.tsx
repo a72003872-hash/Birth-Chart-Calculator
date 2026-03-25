@@ -14,6 +14,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useCalculateChart, birthChartFormSchema, type BirthChartFormData } from '@/hooks/use-birthchart';
 import { SignCard } from '@/components/SignCard';
 import { ChartWheel } from '@/components/ChartWheel';
+import { CityAutocomplete, type CityResult } from '@/components/CityAutocomplete';
 
 export default function Home() {
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -24,6 +25,8 @@ export default function Home() {
     defaultValues: {
       name: '',
       city: '',
+      lat: undefined,
+      lon: undefined,
       month: '',
       day: '',
       year: '',
@@ -32,6 +35,12 @@ export default function Home() {
       ampm: 'AM',
     },
   });
+
+  const handleCitySelect = (result: CityResult) => {
+    form.setValue('city', result.city || result.displayName, { shouldValidate: true });
+    form.setValue('lat', result.lat);
+    form.setValue('lon', result.lon);
+  };
 
   const onSubmit = (data: BirthChartFormData) => {
     calculateChart(data, {
@@ -106,19 +115,29 @@ export default function Home() {
                   )}
                 />
 
-                {/* City */}
+                {/* City — Autocomplete */}
                 <FormField
                   control={form.control}
                   name="city"
-                  render={({ field }) => (
+                  render={({ field, fieldState }) => (
                     <FormItem>
                       <Label className="text-foreground/80 flex items-center gap-2 mb-2">
                         <MapPin className="w-4 h-4" /> Birth City
                       </Label>
                       <FormControl>
-                        <Input placeholder="e.g. New York, London, Tokyo" className="h-12 bg-white/50 rounded-xl" {...field} />
+                        <CityAutocomplete
+                          value={field.value}
+                          onChange={(val) => {
+                            field.onChange(val);
+                            // Clear saved coordinates if user edits manually
+                            form.setValue('lat', undefined);
+                            form.setValue('lon', undefined);
+                          }}
+                          onSelect={handleCitySelect}
+                          error={fieldState.error?.message}
+                        />
                       </FormControl>
-                      <p className="text-xs text-muted-foreground/70 ml-1">We'll automatically find the coordinates.</p>
+                      <p className="text-xs text-muted-foreground/70 ml-1">Type to search — select a suggestion for best accuracy.</p>
                       <FormMessage />
                     </FormItem>
                   )}

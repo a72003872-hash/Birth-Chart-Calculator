@@ -54,6 +54,9 @@ export interface BirthChartResponse {
 export const birthChartFormSchema = z.object({
   name: z.string().min(1, "Name is required"),
   city: z.string().min(1, "City is required"),
+  // Pre-geocoded coordinates — populated when user picks from autocomplete
+  lat: z.number().optional(),
+  lon: z.number().optional(),
   month: z.string().min(1, "Month is required"),
   day: z.string().min(1, "Day is required"),
   year: z.string().regex(/^\d{4}$/, "Valid 4-digit year is required"),
@@ -102,15 +105,29 @@ async function fetchWithHandling(url: string, options: RequestInit) {
 export function useCalculateChart() {
   return useMutation({
     mutationFn: async (formData: BirthChartFormData): Promise<BirthChartResponse> => {
-      // 1. Geocode City
-      const geocodeRes = await fetchWithHandling("/api/birthchart/geocode", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ city: formData.city }),
-      }) as GeocodeResponse;
+      let lat: number;
+      let lon: number;
+      let cityDisplay: string = formData.city;
 
-      if (!geocodeRes.lat || !geocodeRes.lon) {
-        throw new Error("City not found. Try a different spelling.");
+      // 1. Use pre-geocoded coordinates if the user picked from autocomplete
+      if (formData.lat != null && formData.lon != null) {
+        lat = formData.lat;
+        lon = formData.lon;
+      } else {
+        // Otherwise geocode via backend
+        const geocodeRes = await fetchWithHandling("/api/birthchart/geocode", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ city: formData.city }),
+        }) as GeocodeResponse;
+
+        if (!geocodeRes.lat || !geocodeRes.lon) {
+          throw new Error("City not found. Try a different spelling.");
+        }
+
+        lat = geocodeRes.lat;
+        lon = geocodeRes.lon;
+        cityDisplay = geocodeRes.displayName;
       }
 
       // 2. Format Dates
@@ -121,9 +138,9 @@ export function useCalculateChart() {
         name: formData.name,
         date,
         time,
-        lat: geocodeRes.lat,
-        lon: geocodeRes.lon,
-        city: geocodeRes.displayName,
+        lat,
+        lon,
+        city: cityDisplay,
       };
 
       const calcRes = await fetchWithHandling("/api/birthchart/calculate", {
