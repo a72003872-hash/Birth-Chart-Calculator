@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For elegant page transitions and staggered cosmic card reveals"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "Zod resolver for form validation"
+  "zod": "For schema validation"
+
+images:
+  - path: "artifacts/birth-chart/public/images/cosmic-bg.png"
+    description: "Soft elegant light mode cosmic background, minimal watercolor wash in pale lavender, white, and hints of pale gold, ethereal and clean, no dark colors"
+    aspect_ratio: "16:9"
+  - path: "artifacts/birth-chart/public/images/mystic-ornament.png"
+    description: "Minimalist elegant pale gold geometric sun and moon line art ornament on transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - Using direct fetch for API calls to /api/birthchart/* to match explicit instructions
+  - Assuming the API handles 24-hour time formatting (HH:MM) properly

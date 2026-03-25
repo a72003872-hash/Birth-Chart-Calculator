@@ -5,18 +5,28 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  BirthChartRequest,
+  BirthChartResponse,
+  ErrorResponse,
+  GeocodeRequest,
+  GeocodeResponse,
+  HealthStatus,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +109,177 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * Converts a city name to latitude and longitude
+ * @summary Geocode a city
+ */
+export const getGeocodeCityUrl = () => {
+  return `/api/birthchart/geocode`;
+};
+
+export const geocodeCity = async (
+  geocodeRequest: GeocodeRequest,
+  options?: RequestInit,
+): Promise<GeocodeResponse> => {
+  return customFetch<GeocodeResponse>(getGeocodeCityUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(geocodeRequest),
+  });
+};
+
+export const getGeocodeCityMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof geocodeCity>>,
+    TError,
+    { data: BodyType<GeocodeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof geocodeCity>>,
+  TError,
+  { data: BodyType<GeocodeRequest> },
+  TContext
+> => {
+  const mutationKey = ["geocodeCity"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof geocodeCity>>,
+    { data: BodyType<GeocodeRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return geocodeCity(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type GeocodeCityMutationResult = NonNullable<
+  Awaited<ReturnType<typeof geocodeCity>>
+>;
+export type GeocodeCityMutationBody = BodyType<GeocodeRequest>;
+export type GeocodeCityMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Geocode a city
+ */
+export const useGeocodeCity = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof geocodeCity>>,
+    TError,
+    { data: BodyType<GeocodeRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof geocodeCity>>,
+  TError,
+  { data: BodyType<GeocodeRequest> },
+  TContext
+> => {
+  return useMutation(getGeocodeCityMutationOptions(options));
+};
+
+/**
+ * Calculates Sun, Moon, and Rising signs from birth data
+ * @summary Calculate birth chart
+ */
+export const getCalculateBirthChartUrl = () => {
+  return `/api/birthchart/calculate`;
+};
+
+export const calculateBirthChart = async (
+  birthChartRequest: BirthChartRequest,
+  options?: RequestInit,
+): Promise<BirthChartResponse> => {
+  return customFetch<BirthChartResponse>(getCalculateBirthChartUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(birthChartRequest),
+  });
+};
+
+export const getCalculateBirthChartMutationOptions = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof calculateBirthChart>>,
+    TError,
+    { data: BodyType<BirthChartRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof calculateBirthChart>>,
+  TError,
+  { data: BodyType<BirthChartRequest> },
+  TContext
+> => {
+  const mutationKey = ["calculateBirthChart"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof calculateBirthChart>>,
+    { data: BodyType<BirthChartRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return calculateBirthChart(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CalculateBirthChartMutationResult = NonNullable<
+  Awaited<ReturnType<typeof calculateBirthChart>>
+>;
+export type CalculateBirthChartMutationBody = BodyType<BirthChartRequest>;
+export type CalculateBirthChartMutationError = ErrorType<ErrorResponse>;
+
+/**
+ * @summary Calculate birth chart
+ */
+export const useCalculateBirthChart = <
+  TError = ErrorType<ErrorResponse>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof calculateBirthChart>>,
+    TError,
+    { data: BodyType<BirthChartRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof calculateBirthChart>>,
+  TError,
+  { data: BodyType<BirthChartRequest> },
+  TContext
+> => {
+  return useMutation(getCalculateBirthChartMutationOptions(options));
+};

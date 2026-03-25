@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Birth Chart Calculator"
+version = "1.0.0"
+id = "artifacts/birth-chart"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23382
+
+[services.development]
+run = "pnpm --filter @workspace/birth-chart run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/birth-chart", "run", "build" ]
+publicDir = "artifacts/birth-chart/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23382"
+BASE_PATH = "/"

@@ -6,4 +6,14 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./birthChartRequest";
+export * from "./birthChartResponse";
+export * from "./chartData";
+export * from "./errorResponse";
+export * from "./geocodeRequest";
+export * from "./geocodeResponse";
 export * from "./healthStatus";
+export * from "./planetPosition";
+export * from "./planetSign";
+export * from "./planetSignElement";
+export * from "./planetSignModality";

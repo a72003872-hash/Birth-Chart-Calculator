@@ -14,3 +14,72 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Converts a city name to latitude and longitude
+ * @summary Geocode a city
+ */
+export const GeocodeCityBody = zod.object({
+  city: zod.string().describe("The city name to geocode"),
+});
+
+export const GeocodeCityResponse = zod.object({
+  city: zod.string(),
+  lat: zod.number(),
+  lon: zod.number(),
+  displayName: zod.string(),
+});
+
+/**
+ * Calculates Sun, Moon, and Rising signs from birth data
+ * @summary Calculate birth chart
+ */
+export const CalculateBirthChartBody = zod.object({
+  name: zod.string(),
+  date: zod.string().describe("Birth date in YYYY-MM-DD format"),
+  time: zod.string().describe("Birth time in HH:MM format (24-hour)"),
+  lat: zod.number().describe("Latitude of birth location"),
+  lon: zod.number().describe("Longitude of birth location"),
+  city: zod.string().optional().describe("City name for display"),
+});
+
+export const CalculateBirthChartResponse = zod.object({
+  name: zod.string(),
+  sun: zod.object({
+    sign: zod.string().describe("The zodiac sign name"),
+    degree: zod.number().describe("Degree within the sign"),
+    symbol: zod.string().describe("Unicode symbol for the sign"),
+    element: zod.enum(["Fire", "Earth", "Air", "Water"]),
+    modality: zod.enum(["Cardinal", "Fixed", "Mutable"]),
+    interpretation: zod.string().describe("Brief interpretation text"),
+  }),
+  moon: zod.object({
+    sign: zod.string().describe("The zodiac sign name"),
+    degree: zod.number().describe("Degree within the sign"),
+    symbol: zod.string().describe("Unicode symbol for the sign"),
+    element: zod.enum(["Fire", "Earth", "Air", "Water"]),
+    modality: zod.enum(["Cardinal", "Fixed", "Mutable"]),
+    interpretation: zod.string().describe("Brief interpretation text"),
+  }),
+  rising: zod.object({
+    sign: zod.string().describe("The zodiac sign name"),
+    degree: zod.number().describe("Degree within the sign"),
+    symbol: zod.string().describe("Unicode symbol for the sign"),
+    element: zod.enum(["Fire", "Earth", "Air", "Water"]),
+    modality: zod.enum(["Cardinal", "Fixed", "Mutable"]),
+    interpretation: zod.string().describe("Brief interpretation text"),
+  }),
+  chartData: zod
+    .object({
+      planets: zod.array(
+        zod.object({
+          name: zod.string(),
+          symbol: zod.string(),
+          eclipticLongitude: zod.number(),
+        }),
+      ),
+      ascendantDegree: zod.number(),
+    })
+    .optional()
+    .describe("Data for rendering the chart wheel SVG"),
+});

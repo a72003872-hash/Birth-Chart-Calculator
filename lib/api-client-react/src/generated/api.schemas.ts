@@ -8,3 +8,88 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface GeocodeRequest {
+  /** The city name to geocode */
+  city: string;
+}
+
+export interface GeocodeResponse {
+  city: string;
+  lat: number;
+  lon: number;
+  displayName: string;
+}
+
+export interface BirthChartRequest {
+  name: string;
+  /** Birth date in YYYY-MM-DD format */
+  date: string;
+  /** Birth time in HH:MM format (24-hour) */
+  time: string;
+  /** Latitude of birth location */
+  lat: number;
+  /** Longitude of birth location */
+  lon: number;
+  /** City name for display */
+  city?: string;
+}
+
+export type PlanetSignElement =
+  (typeof PlanetSignElement)[keyof typeof PlanetSignElement];
+
+export const PlanetSignElement = {
+  Fire: "Fire",
+  Earth: "Earth",
+  Air: "Air",
+  Water: "Water",
+} as const;
+
+export type PlanetSignModality =
+  (typeof PlanetSignModality)[keyof typeof PlanetSignModality];
+
+export const PlanetSignModality = {
+  Cardinal: "Cardinal",
+  Fixed: "Fixed",
+  Mutable: "Mutable",
+} as const;
+
+export interface PlanetSign {
+  /** The zodiac sign name */
+  sign: string;
+  /** Degree within the sign */
+  degree: number;
+  /** Unicode symbol for the sign */
+  symbol: string;
+  element: PlanetSignElement;
+  modality: PlanetSignModality;
+  /** Brief interpretation text */
+  interpretation: string;
+}
+
+export interface PlanetPosition {
+  name: string;
+  symbol: string;
+  eclipticLongitude: number;
+}
+
+/**
+ * Data for rendering the chart wheel SVG
+ */
+export interface ChartData {
+  planets: PlanetPosition[];
+  ascendantDegree: number;
+}
+
+export interface BirthChartResponse {
+  name: string;
+  sun: PlanetSign;
+  moon: PlanetSign;
+  rising: PlanetSign;
+  chartData?: ChartData;
+}
+
+export interface ErrorResponse {
+  error: string;
+  message: string;
+}
