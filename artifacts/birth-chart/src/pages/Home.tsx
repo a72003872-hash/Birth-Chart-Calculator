@@ -254,7 +254,7 @@ export default function Home() {
                   type="submit" 
                   size="lg" 
                   disabled={isPending}
-                  className="w-full h-14 rounded-2xl text-lg font-medium shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="w-full h-14 rounded-2xl text-lg font-medium shadow-lg hover:shadow-2xl hover:scale-[1.02] hover:brightness-110 active:scale-[0.98] transition-all duration-200"
                 >
                   {isPending ? (
                     <>
