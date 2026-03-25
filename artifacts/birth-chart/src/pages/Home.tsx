@@ -65,35 +65,16 @@ export default function Home() {
         style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/cosmic-bg.png)` }}
       />
       
-      <main className="relative z-10 container mx-auto px-4 py-12 md:py-20 lg:px-8 max-w-7xl flex flex-col items-center">
-        
-        {/* Header Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 max-w-2xl mx-auto"
-        >
-          <img 
-            src={`${import.meta.env.BASE_URL}images/mystic-ornament.png`} 
-            alt="Ornament" 
-            className="w-16 h-16 mx-auto mb-6 opacity-80"
-          />
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium tracking-tight text-foreground mb-4">
-            Free Birth Chart Calculator
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground font-light">
-            Discover your Sun, Moon, and Rising signs by calculating your exact astrological placements.
-          </p>
-        </motion.div>
+      <main className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 lg:px-8">
 
         {/* Form Container */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.6 }}
           className="w-full max-w-3xl bg-white/80 backdrop-blur-md rounded-3xl p-6 md:p-10 shadow-xl border border-white/50 mb-16"
         >
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/60 mb-6 text-center">Enter your birth details</p>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               
