@@ -57,31 +57,15 @@ export const birthChartFormSchema = z.object({
   // Pre-geocoded coordinates — populated when user picks from autocomplete
   lat: z.number().optional(),
   lon: z.number().optional(),
-  month: z.string().min(1, "Month is required"),
-  day: z.string().min(1, "Day is required"),
-  year: z.string().regex(/^\d{4}$/, "Valid 4-digit year is required"),
-  hour: z.string().min(1, "Hour is required"),
-  minute: z.string().min(1, "Minute is required"),
-  ampm: z.enum(["AM", "PM"]),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format"),
+  time: z.string().regex(/^\d{2}:\d{2}$/, "Time must be in HH:MM format"),
 });
 
 export type BirthChartFormData = z.infer<typeof birthChartFormSchema>;
 
-// Helper to format date and time
+// Helper to format date and time (already formatted)
 const formatDateTime = (data: BirthChartFormData) => {
-  const paddedMonth = data.month.padStart(2, "0");
-  const paddedDay = data.day.padStart(2, "0");
-  const date = `${data.year}-${paddedMonth}-${paddedDay}`;
-
-  let hourNum = parseInt(data.hour, 10);
-  if (data.ampm === "PM" && hourNum < 12) hourNum += 12;
-  if (data.ampm === "AM" && hourNum === 12) hourNum = 0;
-  
-  const paddedHour = hourNum.toString().padStart(2, "0");
-  const paddedMinute = data.minute.padStart(2, "0");
-  const time = `${paddedHour}:${paddedMinute}`;
-
-  return { date, time };
+  return { date: data.date, time: data.time };
 };
 
 // --- API Error Parsing Helper ---

@@ -7,7 +7,6 @@ import { Loader2, MapPin, Calendar, Clock, User, ArrowRight } from 'lucide-react
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 
@@ -27,12 +26,8 @@ export default function Home() {
       city: '',
       lat: undefined,
       lon: undefined,
-      month: '',
-      day: '',
-      year: '',
-      hour: '',
-      minute: '',
-      ampm: 'AM',
+      date: '',
+      time: '',
     },
   });
 
@@ -52,10 +47,6 @@ export default function Home() {
     });
   };
 
-  const days = Array.from({ length: 31 }, (_, i) => (i + 1).toString());
-  const months = Array.from({ length: 12 }, (_, i) => (i + 1).toString());
-  const hours = Array.from({ length: 12 }, (_, i) => (i + 1).toString());
-  const minutes = Array.from({ length: 12 }, (_, i) => (i * 5).toString().padStart(2, '0'));
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-background">
@@ -127,120 +118,47 @@ export default function Home() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Date */}
-                <div className="space-y-3">
-                  <Label className="text-foreground/80 flex items-center gap-2">
-                    <Calendar className="w-4 h-4" /> Birth Date
-                  </Label>
-                  <div className="grid grid-cols-3 gap-3">
-                    <FormField
-                      control={form.control}
-                      name="month"
-                      render={({ field }) => (
-                        <FormItem>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 bg-white/50 rounded-xl"><SelectValue placeholder="Month" /></SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {months.map(m => <SelectItem key={m} value={m}>{m}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="day"
-                      render={({ field }) => (
-                        <FormItem>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 bg-white/50 rounded-xl"><SelectValue placeholder="Day" /></SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {days.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="year"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormControl>
-                            <Input placeholder="Year" type="number" maxLength={4} className="h-12 bg-white/50 rounded-xl text-center" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                </div>
+                <FormField
+                  control={form.control}
+                  name="date"
+                  render={({ field }) => (
+                    <FormItem>
+                      <Label className="text-foreground/80 flex items-center gap-2 mb-2">
+                        <Calendar className="w-4 h-4" /> Birth Date
+                      </Label>
+                      <FormControl>
+                        <Input
+                          type="date"
+                          className="h-12 bg-white/50 rounded-xl"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 {/* Time */}
-                <div className="space-y-3">
-                  <Label className="text-foreground/80 flex items-center gap-2">
-                    <Clock className="w-4 h-4" /> Birth Time
-                  </Label>
-                  <div className="grid grid-cols-3 gap-3">
-                    <FormField
-                      control={form.control}
-                      name="hour"
-                      render={({ field }) => (
-                        <FormItem>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 bg-white/50 rounded-xl"><SelectValue placeholder="Hour" /></SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {hours.map(h => <SelectItem key={h} value={h}>{h}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="minute"
-                      render={({ field }) => (
-                        <FormItem>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 bg-white/50 rounded-xl"><SelectValue placeholder="Min" /></SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {minutes.map(m => <SelectItem key={m} value={m}>{m}</SelectItem>)}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="ampm"
-                      render={({ field }) => (
-                        <FormItem>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 bg-white/50 rounded-xl"><SelectValue placeholder="AM/PM" /></SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="AM">AM</SelectItem>
-                              <SelectItem value="PM">PM</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                </div>
+                <FormField
+                  control={form.control}
+                  name="time"
+                  render={({ field }) => (
+                    <FormItem>
+                      <Label className="text-foreground/80 flex items-center gap-2 mb-2">
+                        <Clock className="w-4 h-4" /> Birth Time
+                      </Label>
+                      <FormControl>
+                        <Input
+                          type="time"
+                          className="h-12 bg-white/50 rounded-xl"
+                          {...field}
+                        />
+                      </FormControl>
+                      <p className="text-xs text-muted-foreground/70 ml-1">24-hour format (e.g. 14:30)</p>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
 
               {error && (
